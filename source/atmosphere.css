@@ -1,0 +1,49 @@
+body {isolation:isolate}
+.airfield {
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:#e6eeeb;
+}
+.airfield img,.airfield::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.airfield img {
+  object-fit:cover;
+  object-position:50% 48%;
+  filter:saturate(.74) contrast(.9) brightness(1.07);
+  opacity:0;
+  transition:opacity 820ms cubic-bezier(.23,.62,.34,1);
+}
+.airfield img[data-shown] {opacity:1}
+.airfield::after {
+  content:'';
+  background:
+    linear-gradient(90deg,#e8efec1a,transparent 21%,transparent 79%,#e8efec1a),
+    linear-gradient(0deg,#edf0ed16,transparent 42%);
+  background-color:var(--air-wash,#e4efedbe);
+  transition:background-color 700ms ease;
+}
+.airfield[data-tonal=water] {--air-wash:#c8dcdfb8}
+.airfield[data-tonal=lake] {--air-wash:#e1eeefc5}
+.airfield[data-tonal=meadow] {--air-wash:#e8efdfc3}
+.airfield[data-tonal=stone] {--air-wash:#f0ede4d1}
+.airfield[data-tonal=clay] {--air-wash:#f4e8ddd3}
+.airfield[data-tonal=bloom] {--air-wash:#ece6f0cf}
+#place-modal-body {
+  background-image:linear-gradient(110deg,#f3f1e9f0,#f4f3e9df),var(--place-art,none);
+  background-size:cover;
+  background-position:center;
+}
+@media(max-width:700px) {
+  .airfield img {object-position:56% 50%}
+  .airfield::after {background-color:color-mix(in srgb,var(--air-wash,#e4efedbe) 95%,#e4efeda0)}
+}
+@media print {
+  .airfield {display:none}
+}

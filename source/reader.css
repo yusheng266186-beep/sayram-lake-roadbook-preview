@@ -1,0 +1,23 @@
+
+:root[data-roadbook-frame-active],:root[data-roadbook-frame-active] body { overflow:hidden; }
+:root[data-roadbook-frame-active] body > :not(.roadbook-reading-shell) { visibility:hidden; }
+.roadbook-reading-shell {
+  position:fixed;z-index:50;inset:0;overflow:hidden;
+  background:var(--paper,#f5efe4);animation:roadbook-screen-in .28s ease-out both;
+}
+.roadbook-reading-shell iframe {
+  position:absolute;top:0;left:0;width:100%;height:100%;display:block;margin:0;border:0;
+}
+.roadbook-reading-shell[data-turned] iframe {
+  left:100%;width:100dvh;height:100dvw;transform-origin:0 0;transform:rotate(90deg);
+}
+@keyframes roadbook-screen-in { from { opacity:.45; } to { opacity:1; } }
+html[data-roadbook-wide] body {font-size:.91rem}
+html[data-roadbook-wide] .hero-inner {padding-block-end:2.65rem}
+html[data-roadbook-wide] .hero h1 {font-size:clamp(2.45rem,6.2vw,4.9rem)}
+html[data-roadbook-wide] .hero-deck {font-size:.88rem}
+html[data-roadbook-wide] .hero-actions {margin-block-start:.8rem}
+html[data-roadbook-wide] .hero-actions a {min-height:32px}
+html[data-roadbook-wide] main {--section-space:clamp(2rem,5vw,2.9rem)}
+html[data-roadbook-wide] .navigation a,html[data-roadbook-wide] .reading-wide {min-height:29px}
+html[data-roadbook-wide] .header-inner {--dock-height:39px}
