@@ -4,6 +4,8 @@
 
 [打开攻略](https://yusheng266186-beep.github.io/sayram-lake-roadbook-preview/) · [下载离线版](https://yusheng266186-beep.github.io/sayram-lake-roadbook-preview/sayram-offline.zip)
 
+在线与离线版统一内置 Noto Serif SC 字体。[字体许可](source/fonts/roadbook/OFL.txt)
+
 ## 本地构建
 
 ```sh

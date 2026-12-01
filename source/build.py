@@ -554,16 +554,26 @@ def art_styles(hosted=False):
     ) + '}'
 
 
+FONT_DIR = SOURCE / 'fonts' / 'roadbook'
+FONT_FILES = json.loads((FONT_DIR / 'subsets.json').read_text())
+
+
+def font_styles(hosted=False):
+    rules = []
+    for subset in FONT_FILES:
+        path = FONT_DIR / subset['file']
+        address = ('./assets/' + path.name if hosted else
+                   'data:font/woff2;base64,' + b64encode(path.read_bytes()).decode())
+        rules.append(
+            '@font-face{font-family:"Ili Serif";font-style:normal;font-weight:350 650;font-display:swap;'
+            f'src:url("{address}") format("woff2");unicode-range:{subset["range"]};}}'
+        )
+    return ''.join(rules)
+
+
 doc = {
     'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'editorial.css', 'reader.css', 'viewer.css'),
-    'FONTS': ''.join(
-        f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{b64encode(path.read_bytes()).decode()}) format('woff2');font-weight:{weight};font-display:swap;}}"
-        for file, family, weight in [('serif','Ili Serif','350 560'),('sans','Ili Sans','350 620'),
-                                     ('kai','Ili Kai','400'),('numerals','Ili Figures','400')]
-        if (path := SOURCE / 'fonts' / f'{file}.woff2').is_file()
-    ),
-    'FONTLICENSES': '\n\n'.join('\n'.join(line.rstrip() for line in path.read_text().splitlines())
-                              for path in sorted((SOURCE / 'fonts').glob('*-OFL.txt'))),
+    'FONTLICENSES': (FONT_DIR / 'OFL.txt').read_text().strip(),
     'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js', 'viewer.js')),
     'TRIPFRAMES': render_route_days(),
     'ROUTETABS': '<button type="button" data-route-day="0" aria-pressed="true">全程</button>' + ''.join(f'<button type="button" data-route-day="{d["id"]}" aria-label="预览第 {d["id"]} 天 · {esc(d["short"])}" aria-pressed="false">{d["id"]:02}</button>' for d in days),
@@ -611,6 +621,7 @@ offline_name = '赛里木湖畔-伊犁八日.html'
 def render_page(hosted=False):
     fields = doc | {
         'ARTSTYLE': art_styles(hosted),
+        'FONTS': font_styles(hosted),
         'OFFLINEFILE': './sayram-offline.zip' if hosted else './index.html',
         'OFFLINENAME': 'sayram-offline.zip' if hosted else offline_name,
         'OFFLINELABEL': '下载离线 HTML（ZIP）' if hosted else '下载离线 HTML',
@@ -627,7 +638,7 @@ if directory := os.environ.get('SAYRAM_SITE_DIST'):
     host = Path(directory)
     assets = host / 'assets'
     assets.mkdir(parents=True, exist_ok=True)
-    for path in ART.values():
+    for path in [*ART.values(), *(FONT_DIR / f["file"] for f in FONT_FILES)]:
         copyfile(path, assets / path.name)
     (host / 'index.html').write_text(render_page(hosted=True))
     bundle = host / 'sayram-offline.zip'

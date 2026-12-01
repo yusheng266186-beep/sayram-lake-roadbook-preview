@@ -179,6 +179,8 @@
       const area=card.dataset.foodArea;
       return group==='all'||group===area||(group==='湖区'&&['赛里木湖','霍城'].includes(area));
     });
+    const pictures = menuDishes.map(({image,title})=>[image.dataset.art,title]);
+    for (const dish of menuDishes) one('.lightbox-button',dish.card).imageSet = pictures;
     showDish(0);
   }
 
@@ -198,6 +200,7 @@
   });
 
   let dishSwipe;
+  let dishSwipeAt = -Infinity;
   foodStage.addEventListener('pointerdown',event=>{
     if (event.pointerType!=='touch' || !event.target.closest('.food-photo') || event.target.closest('button')) return;
     dishSwipe={id:event.pointerId,x:event.clientX,y:event.clientY};
@@ -207,8 +210,17 @@
     if (dishSwipe?.id!==event.pointerId) return;
     const dx=event.clientX-dishSwipe.x,dy=event.clientY-dishSwipe.y;
     dishSwipe=null;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) showDish(dishPosition+(dx<0?1:-1));
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) {
+      dishSwipeAt = performance.now();
+      showDish(dishPosition+(dx<0?1:-1));
+    }
   });
+
+  foodStage.addEventListener('click',event=>{
+    if (!event.detail || performance.now() - dishSwipeAt > 280) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  },true);
 
   function initializeCollections() {
     resetPlaces();

@@ -71,7 +71,7 @@
    </div>
    <figcaption class="geo-caption"><div class="map-legend"><span class="legend-route" id="route-legend-text">新疆段自驾线路</span><span class="legend-road">主要道路</span><span class="legend-water">水系</span></div>@@MAPCREDITS@@</figcaption>
   </figure>
-  <div class="trip-preview" aria-live="polite">@@TRIPFRAMES@@</div>
+  <div class="trip-preview" data-image-collection aria-live="polite">@@TRIPFRAMES@@</div>
  </div>
 </div></section>
 <section class="itinerary-chapter" id="itinerary" aria-labelledby="itinerary-title"><div class="section shell">
@@ -119,7 +119,7 @@
     </div>
     <figcaption class="geo-caption"><div class="map-legend"><span class="legend-route">环湖参考路段</span><span class="legend-road">外围道路</span></div>@@MAPCREDITS@@</figcaption>
    </figure>
-   <div class="atlas-content" id="atlas-content">@@ATLAS@@</div>
+   <div class="atlas-content" id="atlas-content" data-image-collection>@@ATLAS@@</div>
   </div>
   <div class="lake-notes">
    <details class="reading-drawer" id="lake-booking"><summary><span class="drawer-label">怎么买门票、约车辆？</span></summary>
@@ -196,20 +196,21 @@
 </div></section>
 <section class="food-section" id="table" aria-labelledby="table-title">
  <div class="shell section">
-  <div class="section-head"><div class="title-cluster">@@MARKFOOD@@<div><h2 id="table-title">伊犁食单</h2><p>从伊宁的第一碗抓饭，到特克斯夜里的柴火馕。</p></div></div></div>
+  <div class="section-head"><div class="title-cluster">@@MARKFOOD@@<div><h2 id="table-title">伊犁食单</h2><p>从伊宁的第一碗抓饭，到特克斯夜里的柴火馕。选片区后滑动照片，也可以按下方选菜。</p></div></div></div>
   <div class="food-spread">
   <div class="food-head">
    <div class="food-filter interactive" aria-label="按片区读食单">
     <button type="button" data-food="all" aria-pressed="true">全程食单</button><button type="button" data-food="伊宁" aria-pressed="false">伊宁</button><button type="button" data-food="湖区" aria-pressed="false">赛湖与霍城</button><button type="button" data-food="特克斯" aria-pressed="false">特克斯</button>
    </div>
+  </div>
+  <div class="food-grid" id="food-stage">@@FOODS@@</div>
+  <div class="food-browse">
+   <div class="dish-picker interactive" id="dish-picker" role="group" aria-label="按图片选菜">@@FOODPICKER@@</div>
    <div class="food-sequence interactive" aria-label="切换菜品">
     <button type="button" data-dish-step="-1" aria-label="上一道菜"><span aria-hidden="true">‹</span></button>
     <span id="food-position" role="status">1 / @@FOODCOUNT@@</span>
     <button type="button" data-dish-step="1" aria-label="下一道菜"><span aria-hidden="true">›</span></button>
    </div>
-  </div>
-  <div class="food-grid" id="food-stage">@@FOODS@@</div>
-  <div class="dish-picker interactive" id="dish-picker" role="group" aria-label="按图片选菜">@@FOODPICKER@@</div>
   </div>
   <details class="food-pairing"><summary>五六个人怎么点</summary><div>@@PAIRING@@</div></details>
   <p class="fine food-note">价格用于估算。饭馆以当天营业和菜单为准。点菜前问清整份或按斤计价，羊肉、乳制品及坚果过敏提前告知。</p>
@@ -220,7 +221,7 @@
  <div class="stay-tabs interactive" aria-label="选择住宿片区">
    <button type="button" data-stay="0" aria-pressed="true"><strong>伊宁</strong><span>3 晚 · 进出伊犁</span></button><button type="button" data-stay="1" aria-pressed="false"><strong>赛湖东门</strong><span>2 晚 · 住景区外</span></button><button type="button" data-stay="2" aria-pressed="false"><strong>特克斯</strong><span>2 晚 · 县城连住</span></button>
  </div>
- <div class="stay-grid">@@STAYS@@</div>
+ <div class="stay-grid" data-image-collection>@@STAYS@@</div>
 </section>
 <section class="section shell transport" id="transport" aria-labelledby="transport-title">
  <div class="section-head"><div class="title-cluster">@@MARKROAD@@<div><h2 id="transport-title">交通与车辆</h2><p>天府同场接驳 · 伊宁同城取还车 · 返程不排景点。</p></div></div></div>
@@ -282,7 +283,7 @@
    <a class="quiet-link" href="#return-form">跳到返程试算</a>
   </div>
   <div class="return-grid">
-    <div class="return-journey"><ol class="return-stops" aria-label="返程路线">@@RETURNSTOPS@@</ol></div>
+    <div class="return-journey"><ol class="return-stops" data-image-collection aria-label="返程路线">@@RETURNSTOPS@@</ol></div>
     <form class="calculator interactive" id="return-form">
      <div class="return-form-heading"><h3>用机票时刻倒推</h3><span>北京时间</span></div>
      <p class="return-instructions">填入票面起飞与到港时刻，排出还车和接高铁的时间。</p>
@@ -329,7 +330,7 @@
    </article>
   </div>
   <div class="source-actions">
-   <p>行程、地点和地图都可随攻略离线查看。</p>
+   <p>行程、地图与插画可随攻略离线查看。</p>
    <nav class="foot-actions" aria-label="保存与打印"><button id="print-page" class="outline interactive" type="button">打印全程</button><a id="offline-download" href="@@OFFLINEFILE@@" download="@@OFFLINENAME@@" hidden>@@OFFLINELABEL@@</a></nav>
   </div>
  </div>

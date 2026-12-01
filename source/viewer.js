@@ -52,10 +52,19 @@
     }).catch(() => {});
   }
 
+  function collectedPhotos(opener) {
+    if (opener.imageSet) return opener.imageSet;
+    const album = opener.closest('[data-image-collection]');
+    return album && all('button[data-image]',album).map(button=>[
+      button.dataset.image,button.dataset.caption,
+    ]);
+  }
+
   function showImage(key, caption, opener) {
     if (!imageSource(key) || !viewer.showModal || viewer.open) return;
-    imageSet = opener.imageSet || [[key,caption]];
-    const index = imageSet.findIndex(photo=>photo[0] === key);
+    const collected = collectedPhotos(opener);
+    const index = collected?.findIndex(photo=>photo[0] === key) ?? -1;
+    imageSet = index < 0 ? [[key,caption]] : collected;
     viewer.dataset.view = 'preview';
     openDialog(viewer,opener);
     setViewScale(false);

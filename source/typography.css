@@ -1,9 +1,9 @@
-/* The large type is for reading order. Compact sans and aligned figures are for decisions. */
+/* One reading family, with lined figures for schedules and budgets. */
 :root {
-  --sans:"Ili Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  --serif:"Ili Serif","Songti SC","Noto Serif CJK SC",SimSun,var(--sans);
-  --hand:"Ili Kai","Kaiti SC",KaiTi,var(--serif);
-  --figures:"Ili Figures","SF Mono",Consolas,monospace;
+  --serif:"Ili Serif","Songti SC","Noto Serif CJK SC","STSong",SimSun,Georgia,serif;
+  --sans:var(--serif);
+  --hand:var(--serif);
+  --figures:var(--serif);
   --reading-size:clamp(.94rem,.92rem + .15vw,1.025rem);
   --small-reading:clamp(.85rem,.835rem + .11vw,.94rem);
   --meta-size:clamp(.76rem,.743rem + .10vw,.84rem);
